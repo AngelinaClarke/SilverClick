@@ -1,0 +1,6 @@
+{
+  "name": "SilverClick",
+  "description": "Learn technology, practise smartphone skills safely, check suspicious messages, and chat with SilverBot — your friendly digital safety companion.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b43">
+  <meta name="description" content="SilverClick helps people learn smartphone skills and stay safe online.">
+  <title>SilverClick - Learn technology. Stay safe.</title>
+  <link rel="stylesheet" href="style.css?v=1.3"><link rel="stylesheet" href="redesign.css?v=1.3">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="site-header">
+    <button type="button" class="brand" data-act="home" aria-label="SilverClick home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 4l13 5v10c0 9-6 15-13 18C13 34 7 28 7 19V9z" fill="#fff"/><path d="M14 20l5 5 9-10" fill="none" stroke="#4338ca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-t">SilverClick<small>Digital confidence for everyone</small></span>
+    </button>
+    <div class="access-tools" role="group" aria-label="Accessibility and language settings">
+      <button type="button" data-act="size" data-n="2" aria-label="Increase text size">A+</button>
+      <button type="button" data-act="size" data-n="-2" aria-label="Decrease text size">A−</button>
+      <button type="button" data-act="contrast" aria-pressed="false" id="contrastBtn" aria-label="High contrast">🌗</button>
+      <button type="button" data-act="senior" aria-pressed="false" id="seniorBtn" aria-label="Senior citizen mode">👵</button>
+      <label class="sr-only" for="lang">Choose language</label>
+      <select id="lang">
+        <option value="en">English</option><option value="kn">ಕನ್ನಡ</option>
+        <option value="ta">தமிழ்</option><option value="hi">हिन्दी</option>
+      </select>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer id="foot" class="site-footer">SilverClick · Learn technology. Stay connected. Stay safe.</footer>
+  <div id="voiceDock" class="dock" role="region" aria-label="Voice controls"></div>
+  <nav id="bottomNav" class="bottom-nav" aria-label="Main"></nav>
+  <script src="config.js"></script>
+  <script src="lang.js"></script>
+  <script src="lessons.js"></script>
+  <script src="lessons_i18n.js"></script>
+  <script src="ui_i18n.js"></script>
+  <script src="extras.js"></script>
+  <script src="practice_i18n.js"></script>
+  <script src="speech.js"></script>
+  <script src="practice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

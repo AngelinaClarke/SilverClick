@@ -1,0 +1,427 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --sc-canvas: #f5f7fa;
+    --sc-surface: #ffffff;
+    --sc-surface-alt: #ebf1f6;
+    --sc-ink: #0f2437;
+    --sc-muted: #52677b;
+    --sc-border: #d7e1eb;
+    --sc-brand: #0c7c7b;
+    --sc-brand-deep: #09595a;
+    --sc-accent: #d97706;
+    --sc-good: #15803d;
+    --sc-bad: #dc2626;
+    --sc-font-display: "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, sans-serif;
+    --sc-font-body: "DM Sans", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Devanagari", system-ui, sans-serif;
+    --sc-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html.dark {
+    --sc-canvas: #020617;
+    --sc-surface: #0f172a;
+    --sc-surface-alt: #1e293b;
+    --sc-ink: #f1f5f9;
+    --sc-muted: #94a3b8;
+    --sc-border: #334155;
+    --sc-brand: #14b8a6;
+    --sc-brand-deep: #0d9488;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sc-font-body);
+    background-color: var(--sc-canvas);
+    color: var(--sc-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark select option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  html.reduced-motion,
+  html.reduced-motion * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--sc-font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+/* High Contrast Accessibility Mode (WCAG AAA dark canvas + yellow/white high-legibility palette) */
+body.contrast-mode {
+  --sc-canvas: #000000;
+  --sc-surface: #000000;
+  --sc-surface-alt: #0b0b0b;
+  --sc-ink: #ffe600;
+  --sc-muted: #ffffff;
+  --sc-border: #ffe600;
+  --sc-brand: #ffe600;
+  --sc-brand-deep: #ffe600;
+  --sc-accent: #00f5ff;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode :focus-visible {
+  outline: 3px solid #00f5ff !important;
+  outline-offset: 3px !important;
+}
+
+body.contrast-mode .sc-surface,
+body.contrast-mode .sc-surface-muted {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #ffe600 !important;
+  border-width: 2px !important;
+}
+
+body.contrast-mode .sc-surface-muted {
+  background-color: #0e0e0e !important;
+}
+
+body.contrast-mode .sc-hero-panel {
+  background: #000000 !important;
+  background-image: none !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode h1,
+body.contrast-mode h2,
+body.contrast-mode h3,
+body.contrast-mode h4,
+body.contrast-mode strong {
+  color: #ffe600 !important;
+}
+
+body.contrast-mode .sc-text-muted,
+body.contrast-mode p,
+body.contrast-mode li,
+body.contrast-mode label {
+  color: #ffffff !important;
+}
+
+/* Prevent dark Tailwind text classes from becoming illegible on pure black surfaces */
+body.contrast-mode [class*="text-slate-"],
+body.contrast-mode [class*="text-[#0f2437]"],
+body.contrast-mode [class*="text-[#0c7c7b]"],
+body.contrast-mode [class*="text-[#09595a]"],
+body.contrast-mode [class*="text-teal-"],
+body.contrast-mode [class*="text-sky-"],
+body.contrast-mode [class*="text-indigo-"] {
+  color: #ffffff !important;
+}
+
+body.contrast-mode [class*="text-rose-"] {
+  color: #ff8585 !important;
+}
+
+body.contrast-mode [class*="text-emerald-"] {
+  color: #6ee7b7 !important;
+}
+
+body.contrast-mode [class*="text-amber-"] {
+  color: #ffe600 !important;
+}
+
+/* Fix gradient-clipped stat numbers (e.g. HomeView KPI counters) */
+body.contrast-mode .bg-clip-text.text-transparent {
+  background-image: none !important;
+  -webkit-text-fill-color: #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+/* Override soft pastel alert/card fills while preserving sc-btn-primary and SOS contrast */
+body.contrast-mode [class*="bg-white"],
+body.contrast-mode [class*="bg-slate-50"],
+body.contrast-mode [class*="bg-slate-100"],
+body.contrast-mode [class*="bg-teal-50"],
+body.contrast-mode [class*="bg-emerald-50"],
+body.contrast-mode [class*="bg-amber-50"],
+body.contrast-mode [class*="bg-amber-100"],
+body.contrast-mode [class*="bg-sky-50"] {
+  background-color: #0b0b0b !important;
+  background-image: none !important;
+  border-color: #ffe600 !important;
+}
+
+body.contrast-mode [class*="bg-rose-50"] {
+  background-color: #1f0508 !important;
+  border-color: #ff6b6b !important;
+}
+
+body.contrast-mode .sc-btn-primary,
+body.contrast-mode .sc-btn-primary * {
+  background: #ffe600 !important;
+  background-color: #ffe600 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+body.contrast-mode [class*="bg-rose-600"],
+body.contrast-mode [class*="bg-rose-600"] * {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+body.contrast-mode a:not(.sc-btn-primary):not([class*="bg-"]) {
+  color: #00f5ff !important;
+  text-decoration: underline;
+}
+
+body.contrast-mode button:hover:not(:disabled) {
+  outline: 2px solid #00f5ff;
+  outline-offset: 1px;
+}
+
+body.contrast-mode input,
+body.contrast-mode textarea,
+body.contrast-mode select {
+  background-color: #000000 !important;
+  color: #ffe600 !important;
+  border: 2px solid #ffe600 !important;
+  accent-color: #ffe600;
+}
+
+body.contrast-mode input::placeholder,
+body.contrast-mode textarea::placeholder {
+  color: #d4d4d8 !important;
+  opacity: 1 !important;
+}
+
+body.contrast-mode select option {
+  background-color: #000000 !important;
+  color: #ffe600 !important;
+}
+
+/* Practice Phone Sandbox in High Contrast */
+body.contrast-mode .sc-phone-chassis {
+  background: #000000 !important;
+  background-image: none !important;
+  border: 4px solid #ffe600 !important;
+  box-shadow: 0 0 0 2px #ffffff, 0 12px 36px rgba(0, 0, 0, 0.95) !important;
+}
+
+body.contrast-mode .sc-phone-screen {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode .sc-phone-screen .bg-white,
+body.contrast-mode .sc-phone-screen [class*="bg-slate-50"],
+body.contrast-mode .sc-phone-screen [class*="bg-slate-100"] {
+  background-color: #0f0f0f !important;
+  border: 1.5px solid #ffe600 !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode .sc-phone-screen button {
+  border-color: #ffe600 !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode .sc-phone-screen button:hover {
+  outline: 2px solid #00f5ff !important;
+}
+
+body.contrast-mode .sc-phone-screen [class*="text-slate-"] {
+  color: #ffffff !important;
+}
+
+/* WhatsApp message bubbles inside simulated phone in High Contrast */
+body.contrast-mode .sc-phone-screen [class*="bg-emerald-100"],
+body.contrast-mode .sc-phone-screen [class*="bg-emerald-50"] {
+  background-color: #062b16 !important;
+  border: 2px solid #4efa94 !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode .sc-phone-screen [class*="bg-amber-100"],
+body.contrast-mode .sc-phone-screen [class*="bg-amber-50"] {
+  background-color: #2b1f00 !important;
+  border: 2px solid #ffe600 !important;
+  color: #ffe600 !important;
+}
+
+/* Quiz questions & radio selection options in High Contrast */
+body.contrast-mode fieldset {
+  border: 2px solid #ffe600 !important;
+  background-color: #000000 !important;
+}
+
+body.contrast-mode legend {
+  color: #ffe600 !important;
+  font-weight: 800 !important;
+}
+
+body.contrast-mode label:has(input[type="radio"]) {
+  background-color: #080808 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode label:has(input[type="radio"]:checked) {
+  background-color: #1a1800 !important;
+  border: 2.5px solid #ffe600 !important;
+  color: #ffe600 !important;
+  box-shadow: 0 0 0 1px #ffe600 inset !important;
+}
+
+body.contrast-mode input[type="radio"] {
+  accent-color: #ffe600 !important;
+  outline: 2px solid #ffffff !important;
+  outline-offset: 1px !important;
+}
+
+/* VoiceDock Floating Accessibility Bar in High Contrast */
+body.contrast-mode [role="region"][aria-label*="Voice"] > div,
+body.contrast-mode .sc-surface.backdrop-blur-md {
+  background-color: #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2.5px solid #ffe600 !important;
+  box-shadow: 0 0 0 2px #000000, 0 10px 30px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* Scam threat alerts, meter and safety cards in High Contrast */
+body.contrast-mode [class*="border-rose-"],
+body.contrast-mode [class*="bg-rose-50"] {
+  background-color: #1f0205 !important;
+  border: 2.5px solid #ff6b6b !important;
+  color: #ffffff !important;
+}
+
+body.contrast-mode [class*="border-emerald-"],
+body.contrast-mode [class*="bg-emerald-50"] {
+  background-color: #021a0d !important;
+  border: 2.5px solid #4efa94 !important;
+  color: #ffffff !important;
+}
+
+/* Senior Citizen Mode visual ergonomics */
+body.senior-mode .sc-senior-target {
+  min-height: 54px;
+  font-size: 1.08em;
+}
+
+/* Custom Animations (Compositor-only: transform & opacity) */
+@keyframes sc-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes sc-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sc-scan-beam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+@keyframes sc-phone-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+@keyframes sc-confetti-fall {
+  0% {
+    transform: translateY(-12vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(680deg);
+    opacity: 0.2;
+  }
+}
+
+.animate-float-slow {
+  animation: sc-float-slow 6s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: sc-orbit-slow 28s linear infinite;
+}
+
+.animate-scan-beam {
+  animation: sc-scan-beam 1.6s ease-in-out infinite;
+}
+
+.animate-phone-shake {
+  animation: sc-phone-shake 0.38s ease-in-out;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 100;
+  animation: sc-confetti-fall linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+=== Logistic Regression ===
+Accuracy: 0.982  F1 (scam): 0.939
+              precision    recall  f1-score   support
+
+      normal       0.99      0.99      0.99       994
+        scam       0.95      0.93      0.94       174
+
+    accuracy                           0.98      1168
+   macro avg       0.97      0.96      0.96      1168
+weighted avg       0.98      0.98      0.98      1168
+
+Confusion matrix [[TN FP],[FN TP]]:
+[[986   8]
+ [ 13 161]]
+
+=== Naive Bayes ===
+Accuracy: 0.934  F1 (scam): 0.724
+              precision    recall  f1-score   support
+
+      normal       0.93      1.00      0.96       994
+        scam       0.96      0.58      0.72       174
+
+    accuracy                           0.93      1168
+   macro avg       0.95      0.79      0.84      1168
+weighted avg       0.94      0.93      0.93      1168
+
+Confusion matrix [[TN FP],[FN TP]]:
+[[990   4]
+ [ 73 101]]
+
+=== Per-slice results for Logistic Regression (test split) ===
+indian_en_hinglish_synthetic     n=  33  scam recall=1.00  false-alarm rate on normal=0.11
+indic_legit_synthetic            n=  42  scam recall=nan  false-alarm rate on normal=0.00
+indic_synthetic                  n=  60  scam recall=1.00  false-alarm rate on normal=0.00
+sms_spam_en                      n=1033  scam recall=0.90  false-alarm rate on normal=0.01
+
+Selected model: Logistic Regression
+
+NOTE: the Indian English/Hinglish and Indic slices are author-written synthetic messages, so their numbers are
+optimistic. Only the SMS Spam slice is real-world data (and it is English UK/Singapore SMS).
+Duplicates were removed before splitting. Scores are screening indicators, not calibrated probabilities.

@@ -1,0 +1,9 @@
+silverclick_users.db
+assistant_feedback.txt
+__pycache__/
+*.pyc
+.venv/
+.env
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="scBg" x1="48" y1="40" x2="464" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#092334" />
+      <stop offset="55%" stop-color="#0c6e72" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="scSilver" x1="104" y1="72" x2="408" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="scGold" x1="192" y1="168" x2="376" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <radialGradient id="scRipple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="120" fill="url(#scBg)" />
+  <rect
+    x="12"
+    y="12"
+    width="488"
+    height="488"
+    rx="108"
+    fill="none"
+    stroke="rgba(255,255,255,0.18)"
+    stroke-width="8"
+  />
+
+  <path
+    d="M256 80 L400 138 V250 C400 338 338 410 256 436 C174 410 112 338 112 250 V138 Z"
+    fill="rgba(255,255,255,0.08)"
+    stroke="url(#scSilver)"
+    stroke-width="22"
+    stroke-linejoin="round"
+  />
+
+  <circle cx="232" cy="224" r="84" fill="url(#scRipple)" />
+  <path
+    d="M170 224 A62 62 0 1 1 262 278"
+    fill="none"
+    stroke="#fde68a"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+  <circle cx="232" cy="224" r="22" fill="url(#scGold)" />
+
+  <path
+    d="M236 224 L288 372 L312 314 L370 290 Z"
+    fill="url(#scSilver)"
+    stroke="#092334"
+    stroke-width="12"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M312 314 L354 356"
+    fill="none"
+    stroke="url(#scGold)"
+    stroke-width="20"
+    stroke-linecap="round"
+  />
+</svg>
